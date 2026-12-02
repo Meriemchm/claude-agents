@@ -1,1 +1,58 @@
-
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "meriemchm",
+  "owner": {
+    "name": "Meriemchm"
+  },
+  "metadata": {
+    "description": "Distributable Claude Code plugin marketplace featuring senior engineering agents and their bundled architecture, UI/UX, review, and issue-automation skills.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "senior-front-developer",
+      "source": "./plugins/senior-front-developer",
+      "description": "Senior Frontend Developer, Frontend Architect, and UI/UX Engineer agent for Next.js, React, TypeScript, and Tailwind CSS with design-system, accessibility, critique, pragmatic-development, pre-PR review, and verification skills.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Meriemchm"
+      },
+      "homepage": "https://github.com/Meriemchm/claude-agents/tree/main/plugins/senior-front-developer",
+      "repository": "https://github.com/Meriemchm/claude-agents",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "frontend",
+        "nextjs",
+        "react",
+        "typescript",
+        "tailwindcss",
+        "design-system",
+        "accessibility",
+        "ui-ux"
+      ]
+    },
+    {
+      "name": "senior-developer",
+      "source": "./plugins/senior-developer",
+      "description": "Autonomous Senior Engineering Partner agent for any stack (frontend, backend, mobile, full-stack) with end-to-end GitHub issue execution (/run-issues), pragmatic-development, pre-PR review, and verification skills.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Meriemchm"
+      },
+      "homepage": "https://github.com/Meriemchm/claude-agents/tree/main/plugins/senior-developer",
+      "repository": "https://github.com/Meriemchm/claude-agents",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "engineering",
+        "full-stack",
+        "backend",
+        "github-issues",
+        "pull-requests",
+        "code-review",
+        "automation"
+      ]
+    }
+  ]
+}

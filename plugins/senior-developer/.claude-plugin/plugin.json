@@ -1,0 +1,19 @@
+{
+  "name": "senior-developer",
+  "version": "1.0.0",
+  "description": "Autonomous Senior Engineering Partner agent for any stack with end-to-end GitHub issue workflows (/run-issues), pragmatic development, pre-PR review, and verification skills.",
+  "author": {
+    "name": "Meriemchm"
+  },
+  "homepage": "https://github.com/Meriemchm/claude-agents/tree/main/plugins/senior-developer",
+  "repository": "https://github.com/Meriemchm/claude-agents",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "full-stack",
+    "backend",
+    "github-issues",
+    "code-review",
+    "pull-requests"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "senior-front-developer",
+  "version": "1.0.0",
+  "description": "Senior Frontend Developer, Frontend Architect, and UI/UX Engineer agent for Next.js, React, TypeScript, and Tailwind CSS with bundled design, accessibility, review, and verification skills.",
+  "author": {
+    "name": "Meriemchm"
+  },
+  "homepage": "https://github.com/Meriemchm/claude-agents/tree/main/plugins/senior-front-developer",
+  "repository": "https://github.com/Meriemchm/claude-agents",
+  "license": "MIT",
+  "keywords": [
+    "frontend",
+    "nextjs",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "design-system",
+    "accessibility"
+  ]
+}
