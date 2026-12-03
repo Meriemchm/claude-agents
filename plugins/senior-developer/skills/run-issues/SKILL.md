@@ -1,7 +1,7 @@
 ---
 name: run-issues
 description: Process the open GitHub issues of one repository end to end. Verify the repo, filter and prioritize issues, check them for conflicts with issues it must not touch, implement eligible ones on dedicated branches, validate, review, and open one Pull Request per issue. Can propose or create follow-up issues from work merged in a related repository. Also supports read-only audit and resume of blocked work. Manual use only.
-argument-hint: "repo=OWNER/REPO [ignore=label1,label2] [limit=N] [priority=high|critical] [mode=normal|audit|resume] [related=OWNER/REPO] [create-issues=propose|yes]"
+argument-hint: "repo=OWNER/REPO [only=label1,label2] [ignore=label1,label2] [limit=N] [priority=high|critical] [mode=normal|audit|resume] [related=OWNER/REPO] [create-issues=propose|yes]"
 disable-model-invocation: true
 context: fork
 agent: senior-developer
@@ -15,6 +15,7 @@ Arguments received: `$ARGUMENTS`
 ## 0. Parse parameters
 Parse `key=value` pairs from the arguments:
 - `repo` (**required**, `OWNER/REPO`). If it's missing or malformed, stop and report the expected usage.
+- `only`: optional comma-separated labels. When set, work **only** on issues that carry at least one of these labels; every other issue is out of scope for this run. Use quotes for labels with spaces: `only="good first issue",ui`.
 - `ignore`: comma-separated labels to exclude, in addition to the defaults.
 - `limit`: maximum number of issues to **implement** in this run (default: no limit, but stay realistic and report the remainder).
 - `priority`: only process issues matching this priority (for example `high` or `critical`). Match labels like `priority:high`, `P1`, `high-priority`, `critical`; report how you mapped it.
@@ -39,6 +40,13 @@ Echo the parsed parameters at the start of the report. Unknown keys: report them
 - For each candidate, read the full body, acceptance criteria and comments. Never judge an issue by its title or labels alone.
 
 ## 3. Label filtering
+- **`only` filter (applied first, when set):**
+  - Keep only issues that carry at least one `only` label. Matching works like the exclusions below: case-insensitive, with spaces, hyphens, underscores and colons treated as equivalent.
+  - If **none** of the `only` labels exists in the repo, stop and report the repo's labels (`gh label list`). Don't guess a replacement. If only some exist, continue with those and report the missing ones.
+  - `only` narrows the scope; it **never overrides an exclusion**. An issue that has an `only` label but also an excluded label (`ignore`, the defaults, `do not touch claude`, `in progress`) stays excluded. The `backend` rule and blocked labels still apply too; use `related=` to unlock backend-dependent issues (step 3c).
+  - If a label appears in both `only` and `ignore`, stop and report the contradiction.
+  - Issues without an `only` label aren't untouchable; they're out of scope for this run. List them only as a count under **Skipped** ("N issues outside `only=`"), not one by one. They're still considered for the conflict check in step 3b if they have an open PR or branch, or carry `in progress`.
+  - `priority` and `limit` apply after `only`.
 - **Default exclusions:** `duplicate`, `invalid`, `wontfix`, `do not touch claude` and `in progress`. Add every label from `ignore`.
 - **Label matching:** compare case-insensitively, treating spaces, hyphens, underscores and colons as equivalent. So `do-not-touch-claude`, `Do Not Touch Claude` and `do_not_touch_claude` all match `do not touch claude`, and `In-Progress` or `in_progress` match `in progress`. `won't fix` matches `wontfix`. Apply a default only if a matching label exists in the repo, and report which repo labels you matched.
 - **`in progress`** means another session or person is already working on the issue. Never implement it, branch for it, or comment on it.
@@ -184,6 +192,7 @@ Blocked:
 
 Skipped:
 - Issue #N: <reason (label, duplicate, out of scope, limit reached, ...)>
+- <N> issues outside `only=<labels>` (if `only` was set)
 
 Conflict check (untouchable issues):
 - Untouchable: #M <label>, ...
