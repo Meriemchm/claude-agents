@@ -11,6 +11,7 @@ Run it in a session opened in the repository folder.
 | Parameter | Values | Default |
 |---|---|---|
 | `repo=` | `OWNER/REPO` (**required**) | none |
+| `only=` | work **only** on issues with at least one of these labels | all issues |
 | `ignore=` | comma-separated labels, in addition to the defaults | see below |
 | `limit=` | maximum number of issues to implement | no limit |
 | `priority=` | `high`, `critical`… | all |
@@ -34,17 +35,25 @@ Run it in a session opened in the repository folder.
 
 ### Examples
 ```
-/run-issues repo=OWNER/frontend-repo mode=audit
-/run-issues repo=OWNER/frontend-repo limit=1
-/run-issues repo=OWNER/frontend-repo ignore=backend limit=5
-/run-issues repo=OWNER/backend-repo priority=high
-/run-issues repo=OWNER/frontend-repo mode=resume
+/run-issues repo=SignatureDEV31/e-commerce-dashboard-front mode=audit
+/run-issues repo=SignatureDEV31/e-commerce-dashboard-front limit=1
+/run-issues repo=SignatureDEV31/e-commerce-dashboard-front ignore=backend limit=5
+/run-issues repo=SignatureDEV31/yas-home-backend priority=high
+/run-issues repo=SignatureDEV31/e-commerce-dashboard-front mode=resume
+/run-issues repo=SignatureDEV31/e-commerce-dashboard-front only=bug limit=3
+/run-issues repo=SignatureDEV31/e-commerce-dashboard-front only=ui,"good first issue" mode=audit
 ```
+
+### Working only on chosen labels (`only=`)
+- **Match rule:** an issue is in scope if it has **at least one** of the listed labels.
+- **Exclusions still win:** `only` never overrides them. An issue with `only=bug` that also has `do not touch claude`, `in progress`, `wontfix`, a blocked label or an `ignore` label is still excluded.
+- **Unknown labels:** if none of the labels exists in the repo, the run stops and lists the repo's labels.
+- **Out-of-scope issues** are just counted in the report.
 
 ### Follow-up issues from another repository
 ```
-/run-issues repo=OWNER/frontend-repo related=OWNER/backend-repo mode=audit
-/run-issues repo=OWNER/frontend-repo related=OWNER/backend-repo create-issues=yes
+/run-issues repo=SignatureDEV31/e-commerce-dashboard-front related=SignatureDEV31/yas-home-backend mode=audit
+/run-issues repo=SignatureDEV31/e-commerce-dashboard-front related=SignatureDEV31/yas-home-backend create-issues=yes
 ```
 - **What it reads:** **merged** PRs in the related repository; it never writes there.
 - **Before proposing:** it verifies the need in the target repository's code and searches **all** issues for duplicates and conflicts.
@@ -59,8 +68,8 @@ With `related=<backend repo>`, issues blocked by the `backend` rule are re-check
 - The agent doesn't remove the `backend` label; it tells you when you can.
 
 ```
-/run-issues repo=OWNER/frontend-repo related=OWNER/backend-repo mode=audit
-/run-issues repo=OWNER/frontend-repo related=OWNER/backend-repo limit=3
+/run-issues repo=SignatureDEV31/e-commerce-dashboard-front related=SignatureDEV31/yas-home-backend mode=audit
+/run-issues repo=SignatureDEV31/e-commerce-dashboard-front related=SignatureDEV31/yas-home-backend limit=3
 ```
 
 ---
